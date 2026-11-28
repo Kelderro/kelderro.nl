@@ -118,10 +118,14 @@ const industries: { icon: IconProps['icon']; label: string }[] = [
                             <span class="dot" aria-hidden="true">
                                 ·
                             </span>
-                            <span class="employer">{engagement.data.employer}</span>
-                            <span class="dot" aria-hidden="true">
-                                ·
-                            </span>
+                            {engagement.data.employer && (
+                                <>
+                                    <span class="employer">{engagement.data.employer}</span>
+                                    <span class="dot" aria-hidden="true">
+                                        ·
+                                    </span>
+                                </>
+                            )}
                             <span class="location">{engagement.data.location}</span>
                             <span class="dot" aria-hidden="true">
                                 ·

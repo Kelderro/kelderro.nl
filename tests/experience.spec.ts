@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 const caseStudyRoutes = [
     {
         slug: 'transavia/freelance-ict-consultant',
-        role: 'Freelance Principal Technology Consultant',
+        role: 'Principal Consultant & Architect',
     },
     {
         slug: 'kpmg/principal-software-engineer',
