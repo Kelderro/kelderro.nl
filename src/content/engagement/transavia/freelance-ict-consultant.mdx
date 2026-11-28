@@ -1,35 +1,31 @@
 ---
-mission: Fixed-term assignments for Transavia, from legacy modernisation to Azure to partner integration and a secure partner gateway
-position: Freelance Principal Technology Consultant
+mission: Fixed-term assignments for Transavia via Kelderro, from AS-400 replacement and crew compensation to partner integration and a secure partner gateway
+position: Principal Consultant & Architect
 startDate: 2023-04-15
 endDate: 2026-12-31
 img: airplane.webp
 imgAlt: Airplane flux - Created with OpenArt.ai
 description: |
-    Transavia, the Dutch airline within the Air France-KLM group, engaged Kelderro for four fixed-term assignments, each with its own scope, deliverables and end date: two legacy AS-400 migrations to Azure, partner impact for a core reservation platform upgrade, and a secure partner gateway.
+    Transavia, the Dutch airline within the Air France-KLM group, engaged Kelderro for four fixed-term assignments, each with its own scope, deliverables and end date: replacing two business-critical crew applications on the AS-400, the partner side of a core booking platform upgrade, and a secure partner gateway.
 impact: |
-    - Moved two critical systems off the AS-400 to Azure serverless before Transavia's last AS-400 programmer retired: crew compensation became a predictable, hands-off process, and replacing the crew review election tool enabled AS-400 decommissioning, saving €48k a year in mainframe run costs
-    - Assessed the partner impact of a core reservation platform upgrade and adapted the integration endpoints: breaking changes caught before go-live, zero partner outages
-    - Designed and built a partner gateway that limits each partner to its allowed endpoints, with in-depth request and response filtering and masking, moving the logic from API Management policies into a tested .NET service
-    - Delivered the gateway with a coding agent and presented the approach at Transavia's AI Guild, after which two tech leads requested a knowledge-sharing session so their own teams could adopt GenAI-assisted engineering
+    - Acted as the technical voice of 50+ travel API partners in the upgrade of Transavia's core booking platform, with zero partner outages
+    - Replaced two of the last three business-critical crew applications on the AS-400, clearing the way for mainframe decommissioning
+    - Turned loosely defined crew compensation rules into a single agreed rule set, with an automated platform behind it that reduced manual effort to approval checks
+    - Designed and built a secure partner gateway behind Azure API Management with a coding agent, then shared the approach with other teams and Transavia's internal AI guild
 assignments:
-    - name: Allowance payment system
+    - name: Crew compensation platform
       period: Apr 2023 – Dec 2023
     - name: Flight crew review election system
       period: Jan 2024 – Apr 2024
-    - name: After-booking & reservation platform upgrade
+    - name: After-booking & core booking platform upgrade
       period: May 2024 – 2025
     - name: Partner gateway
       period: '2026'
 stats:
+    - value: '50+'
+      label: travel API partners through a core booking platform upgrade, zero outages
     - value: '4'
-      label: fixed-term assignments
-    - value: '0'
-      label: partner outages during platform upgrade
-    - value: €48k
-      label: saved per year
-    - value: '2'
-      label: legacy AS-400 systems moved to Azure
+      label: consecutive assignments, each awarded on the strength of the last
 location: Schiphol, The Netherlands
 selectedWork: true
 caseStudy: true
@@ -49,51 +45,51 @@ tags:
 
 Transavia has engaged Kelderro for four fixed-term assignments since 2023, each with its own scope, deliverables and end date. It started with a single legacy migration, and each follow-up assignment was awarded on the strength of the one before.
 
-##### 2023 · Allowance payment system
+##### 2023 · Crew compensation platform
 
 _April 2023 - December 2023_
 
-**Challenge.** Crew allowances were calculated and paid from an [IBM AS-400](https://en.wikipedia.org/wiki/IBM_AS/400) system. It was expensive to run and relied on manual work to keep payments correct. More urgently, the knowledge to maintain it was disappearing: the last person at Transavia who could program the AS-400 was about to retire.
+**Challenge.** Crew compensation was calculated and paid from an [IBM AS-400](https://en.wikipedia.org/wiki/IBM_AS/400) system. The rules behind it were loosely defined, so payments were regularly corrected by hand. More urgently, the knowledge to maintain it was disappearing: the last person at Transavia who could program the AS-400 was about to retire.
 
-**Approach.** Rob gathered the requirements and worked closely with the subject-matter experts to understand which payments were being corrected by hand, and why. Together they reached agreement on rules that could replace those manual corrections, and Rob designed the solution that automates them. He owned the rest of the lifecycle too: architecture, development, infrastructure and post-delivery support, rebuilding the system on Azure serverless and integrating it with Transavia's existing systems.
+**Approach.** Rob gathered the requirements and worked closely with the subject-matter experts to understand which payments were being corrected by hand, and why. Together they turned the loosely defined rules into a single agreed rule set, and Rob designed the platform that applies it. The assignment covered the rest of the lifecycle too: architecture, development, infrastructure and post-delivery support, rebuilding the system on Azure serverless and integrating it with Transavia's existing systems.
 
-**Outcome.** Allowances are now calculated by the agreed rules instead of corrected by hand. That means fewer payment errors, a faster payroll cycle, and a clear trail showing how each crew member's allowance was calculated. Management gained insight into allowances through Power BI, and around one FTE of manual correction work was freed up. This first assignment also earned the ones that followed.
+**Outcome.** Compensation is now calculated by one agreed rule set instead of corrected by hand, and the manual effort that remains is approval checks. That means fewer payment errors, a faster payroll cycle, and a clear trail showing how each crew member's compensation was calculated. Management gained insight through Power BI. This first assignment also led to the ones that followed.
 
 ##### 2024 · Flight crew review election system
 
 _January 2024 - April 2024_
 
-**Challenge.** A second critical AS-400 system decides which flight crew review, or are reviewed, during flights, based on predefined criteria. It had to move off the legacy platform before that last AS-400 knowledge left the company, without interrupting operations.
+**Challenge.** A second business-critical crew application on the AS-400 decides which flight crew review, or are reviewed, during flights, based on predefined criteria. It had to move off the legacy platform before that last AS-400 knowledge left the company, without interrupting operations.
 
-**Approach.** Rob took the same end-to-end ownership and rebuilt the tool as an event-driven Azure serverless solution (Event Grid, Functions, Storage). He worked closely with the maintainer of the old system, who until then had to intervene by hand, with subject-matter experts and with the cabin lead, until all of them confirmed that the new system applied the election rules correctly.
+**Approach.** Rob took the same end-to-end approach and rebuilt the tool as an event-driven Azure serverless solution (Event Grid, Functions, Storage). He worked closely with the maintainer of the old system, who until then had to intervene by hand, with subject-matter experts and with the cabin lead, until all of them confirmed that the new system applied the election rules correctly.
 
-**Outcome.** A secure, maintainable Azure solution, handed over with technical support and onboarding. With this last workload moved off, the AS-400 could be decommissioned, saving Transavia €48k a year in mainframe run costs.
+**Outcome.** A secure, maintainable Azure solution, handed over with technical support and onboarding. With two of the last three business-critical crew applications replaced, the way was clear for decommissioning the mainframe.
 
-##### 2024 - 2025 · After-booking & reservation platform upgrade
+##### 2024 - 2025 · After-booking & core booking platform upgrade
 
 _May 2024 - 2025_
 
-**Challenge.** Transavia upgraded its core reservation platform, the system every partner booking runs through. Changes in its behaviour could break the API and B2B integrations that partners use to sell and change tickets after booking.
+**Challenge.** Transavia upgraded its core booking platform, the system every partner booking runs through. Changes in its behavior could break the API and B2B integrations that more than 50 travel partners use to sell and change tickets.
 
-**Approach.** Rob ran the partner impact analysis, mapping which changes would affect partner integrations. Where possible, he adapted Transavia's own integration endpoints so partners were shielded from the changes. Where partners did need to act, he briefed them and the business on what would change and when.
+**Approach.** Rob acted as the technical voice of those 50+ travel API partners in the upgrade. He ran the partner impact analysis, mapping which changes would affect partner integrations. Where possible, he adapted Transavia's own integration endpoints so partners were shielded from the changes. Where partners did need to act, he briefed them and the business on what would change and when.
 
-**Outcome.** Breaking changes were caught and fixed before go-live, and partners kept selling and changing tickets through the upgrade with no outages.
+**Outcome.** Breaking changes were caught and fixed before go-live, and partners kept selling and changing tickets through the upgrade with zero partner outages.
 
 ##### 2026 · Partner gateway
 
 _2026_
 
-**Challenge.** Large travel integrators connect directly to Transavia's reservation platform. Its API exposes far more operations and data than any single partner needs, and every extra field is data that can leak.
+**Challenge.** Large travel integrators connect directly to Transavia's booking platform. Its API exposes far more operations and data than any single partner needs, and every extra field is data that can leak.
 
-**Approach.** Rob designed a smart wrapper in front of the reservation platform that limits each partner to the endpoints it is allowed to use. It filters and masks requests and responses in depth, so only the minimum information crosses the boundary. The first attempt used Azure API Management policies alone, but complex filtering logic in policies proved inflexible and hard to test. Rob moved that logic into a dedicated .NET service: partners call API Management, which handles the gateway concerns, and the .NET service applies the filtering and masking before anything reaches the reservation platform.
+**Approach.** Rob designed a secure partner gateway behind Azure API Management that limits each partner to the endpoints it is allowed to use. It filters and masks requests and responses in depth, so only the minimum information crosses the boundary. The first attempt used API Management policies alone, but complex filtering logic in policies proved inflexible and hard to test. Rob moved that logic into a dedicated .NET service: partners call API Management, which handles the gateway concerns, and the .NET service applies the filtering and masking before anything reaches the booking platform.
 
-**GenAI in practice.** Rob planned and built the service with a coding agent, using Matt Pocock's Wayfinder skill to plan work that ran over many sessions, where the route wasn't clear up front. He then presented the result to other teams and at Transavia's internal AI Guild, including the timeline and the steps they would need to take themselves. Showing a working example rather than a slide deck convinced two tech leads, who requested a knowledge-sharing session and some ad-hoc advice so their own teams could adopt the approach. A senior architect also took an interest in the material and asked to learn more.
+**GenAI in practice.** Rob designed and built the service with a coding agent, using Matt Pocock's Wayfinder skill to plan work that ran over many sessions, where the route wasn't clear up front. He then shared the approach with other teams and at Transavia's internal AI guild, including the timeline and the steps they would need to take themselves. Showing a working example rather than a slide deck led two tech leads to request a knowledge-sharing session so their own teams could adopt the approach.
 
 **Outcome.** Partners get a narrow, purpose-built API instead of the full platform. The filtering and masking rules live in tested code that can be changed with confidence.
 
 ##### Technical decisions
 
-- **Durable Functions for allowance calculations.** Calculating and paying crew allowances is a long-running, multi-step batch. Durable Functions orchestrates it reliably on Azure Functions, without servers to run.
+- **Durable Functions for compensation calculations.** Calculating and paying crew compensation is a long-running, multi-step batch. Durable Functions orchestrates it reliably on Azure Functions, without servers to run.
 - **The data store follows the data.** Each system got the store that fit its data shape: Azure SQL Database for one, Azure Cosmos DB for another. Where a database would have been overkill, simpler storage did the job: Blob Storage for exchanging information between systems, and Table Storage for tracking system state and keeping an audit trail of every run.
 - **.NET Aspire for the developer loop.** Aspire gives one-command local environments and built-in observability. Deployment to Azure stays on the regular pipelines.
 - **Code over gateway policies for complex logic.** API Management stays the front door for partner traffic, but request and response filtering moved into a .NET service where it can be unit-tested, versioned and evolved.
