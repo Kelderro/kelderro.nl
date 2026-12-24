@@ -13,3 +13,8 @@ overrides:
     'eslint>minimatch': ^11.0.1
     '@eslint/config-array>minimatch': ^11.0.1
     '@typescript-eslint/typescript-estree>minimatch': ^11.0.1
+    # SVGO (via Astro) still requests css-select ^6 and css-what ^7. css-what 8.1.0 and domutils
+    # 4.1.0 (via css-select 7) fix injection and denial of service issues (Dependabot alerts
+    # #278-#280, #282, #284-#288). Remove once SVGO depends on css-select ^7 and css-what ^8.1.
+    'svgo>css-select': ^7.0.0
+    'svgo>css-what': ^8.1.0
