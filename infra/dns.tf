@@ -89,13 +89,16 @@ locals {
   dns_records = merge(local.website_dns_records, local.email_dns_records)
 }
 
+# TXT values are written above without quotes. They are sent to Cloudflare in
+# quotation marks, which the dashboard asks for, and split into strings of at
+# most 255 characters, the DNS limit (the DKIM key is longer).
 resource "cloudflare_dns_record" "this" {
   for_each = local.dns_records
 
   zone_id  = local.zone_id
   type     = each.value.type
   name     = each.value.name
-  content  = each.value.content
+  content  = each.value.type == "TXT" ? join(" ", [for part in regexall(".{1,255}", each.value.content) : "\"${part}\""]) : each.value.content
   ttl      = each.value.ttl
   proxied  = try(each.value.proxied, false)
   priority = try(each.value.priority, null)
