@@ -65,23 +65,25 @@ locals {
       priority = 10
       ttl      = 3600
     }
+    # Cloudflare wants TXT values in quotation marks, in strings of at most 255
+    # characters. The DKIM key is longer, so it is split in two.
     spf = {
       type    = "TXT"
       name    = "kelderro.nl"
-      content = "v=spf1 include:_spf.google.com -all"
+      content = "\"v=spf1 include:_spf.google.com -all\""
       ttl     = 3600
     }
     dkim = {
       type    = "TXT"
       name    = "google._domainkey.kelderro.nl"
-      content = "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArsSGy+WYi8KyV/Wkzc/5K0D5SV5CB7z8qIFO0iOTO3UBDV0sajNLuM+ffuEHYjICOqNKBZqGItCSgdyYe11/zowWED+DQGfw3N17O2ktlpmS00Vd8vpkmzWwZ7pPzShWTSiPFwcOmy74y6GToQssWp/wn80y6oMKumwv2NkRnGiWcBJjQsTUyt41rmgXt6UjxTVGPDI4UBawiUh7kliPFr6mI/lmLoTzYTXU87j0ra+AT7CdTqLoISMOicMk2uTqsTI17hzDU8EcSVel3Cf/qy3vdIW3IzQQUFJoQv8g5hkmAo8t5ga8p+JcvGWdys1zEdU0xvRWxFSPvYxfQ8jSDwIDAQAB"
+      content = "\"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArsSGy+WYi8KyV/Wkzc/5K0D5SV5CB7z8qIFO0iOTO3UBDV0sajNLuM+ffuEHYjICOqNKBZqGItCSgdyYe11/zowWED+DQGfw3N17O2ktlpmS00Vd8vpkmzWwZ7pPzShWTSiPFwcOmy74y6GToQssWp/wn80y6oMKumwv2NkRnGiWcBJjQsTUyt41rmgXt6Uj\" \"xTVGPDI4UBawiUh7kliPFr6mI/lmLoTzYTXU87j0ra+AT7CdTqLoISMOicMk2uTqsTI17hzDU8EcSVel3Cf/qy3vdIW3IzQQUFJoQv8g5hkmAo8t5ga8p+JcvGWdys1zEdU0xvRWxFSPvYxfQ8jSDwIDAQAB\""
       ttl     = 3600
     }
     # Reports go to Cloudflare's DMARC Management.
     dmarc = {
       type    = "TXT"
       name    = "_dmarc.kelderro.nl"
-      content = "v=DMARC1;  p=none; rua=mailto:3cba655b8a5841809f58b4d5bc6c5381@dmarc-reports.cloudflare.net"
+      content = "\"v=DMARC1;  p=none; rua=mailto:3cba655b8a5841809f58b4d5bc6c5381@dmarc-reports.cloudflare.net\""
       ttl     = 1
     }
   }
