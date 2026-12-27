@@ -37,7 +37,7 @@ updates:
               update-types:
                   - 'patch'
                   - 'minor'
-    - package-ecosystem: 'terraform'
+    - package-ecosystem: 'opentofu'
       directory: '/infra'
       schedule:
           interval: 'weekly'
