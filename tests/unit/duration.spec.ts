@@ -2,7 +2,7 @@
 // Playwright project only (see playwright.config.ts). fast-check also counts as fuzzing for
 // the OpenSSF Scorecard Fuzzing check.
 import { expect, test } from '@playwright/test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 import { formatDuration, monthsBetween } from '../../src/lib/duration';
 
@@ -20,8 +20,8 @@ function parseDuration(text: string): number | null {
 }
 
 test.describe('formatDuration', () => {
-    test('round-trips to the number of months between the dates', () => {
-        fc.assert(
+    test('round-trips to the number of months between the dates', async () => {
+        await fc.assert(
             fc.property(date, date, (start, end) => {
                 const months = monthsBetween(start, end);
                 fc.pre(months > 0);
@@ -30,8 +30,8 @@ test.describe('formatDuration', () => {
         );
     });
 
-    test('is empty for ranges shorter than a month or reversed', () => {
-        fc.assert(
+    test('is empty for ranges shorter than a month or reversed', async () => {
+        await fc.assert(
             fc.property(date, date, (start, end) => {
                 fc.pre(monthsBetween(start, end) <= 0);
                 expect(formatDuration(start, end)).toBe('');
@@ -39,8 +39,8 @@ test.describe('formatDuration', () => {
         );
     });
 
-    test('never shows 12 or more months, and only pluralises plural years', () => {
-        fc.assert(
+    test('never shows 12 or more months, and only pluralises plural years', async () => {
+        await fc.assert(
             fc.property(date, date, (start, end) => {
                 const text = formatDuration(start, end);
                 const months = /(\d+) mo/.exec(text)?.[1];
