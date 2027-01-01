@@ -18,3 +18,4 @@ The records follow a lightweight version of the [MADR](https://adr.github.io/mad
 | [0010](0010-remove-sentry.md)                                   | Remove Sentry                                                 | Accepted                                    |
 | [0011](0011-smoke-test-deployments-and-roll-back-production.md) | Smoke-test deployments and roll back production automatically | Accepted                                    |
 | [0012](0012-deploy-production-without-a-push.md)                | Deploy production without a push to main                      | Accepted                                    |
+| [0013](0013-run-claude-code-in-a-closed-dev-container.md)       | Run Claude Code in a closed dev container                     | Accepted                                    |

@@ -27,9 +27,13 @@ This is the portfolio and business website for my freelance technical consulting
 End-to-end and integration tests are written with [Playwright](https://playwright.dev/).
 
 - Test files are located in the `tests/` directory.
-- To run tests:
+- To run the tests in visible browsers:
     ```sh
     pnpm test
+    ```
+- To run lint, format check, type check and all tests without visible browsers:
+    ```sh
+    pnpm run check
     ```
 - The tests tagged `@smoke` also run against deployments. Set `PLAYWRIGHT_BASE_URL` to run only those, in Chromium, without local servers:
     ```sh
@@ -48,16 +52,26 @@ See the [LICENSE](LICENSE) file for full details.
 
 ### Getting Started (with DevContainer)
 
-1. Open the project in VS Code and reopen in DevContainer when prompted.
-2. Install dependencies:
-    ```sh
-    pnpm install
-    ```
+1. With WSL containers (`wslc`, WSL 3.0.5 or later) instead of Docker, set `dev.containers.dockerPath` to `wslc` in the VS Code user settings.
+2. Open the project in VS Code and reopen in DevContainer when prompted. This installs the dependencies and builds the site.
 3. Start the local development server:
     ```sh
     pnpm run dev
     ```
 4. Visit the local site at the URL shown in the terminal (e.g., http://localhost:4321).
+
+### Claude Code in the DevContainer
+
+The container has [Claude Code](https://code.claude.com/docs) and a firewall. While VS Code is attached, it shares the Git logins of the host with the container. [ADR 0013](docs/adr/0013-run-claude-code-in-a-closed-dev-container.md) lists what else is not protected.
+
+- **With permission prompts:** run `claude` in a terminal in VS Code. Log in the first time.
+- **Without permission prompts:** close VS Code, then run this in PowerShell 7 on Windows:
+    ```powershell
+    ./scripts/claude-unattended.ps1
+    ```
+- **Access to GitHub**, if Claude should push: create a fine-grained token for only this repository, with read and write access to contents and pull requests, and give it to `gh auth login` in the container.
+- **Update Claude Code:** run _Dev Containers: Rebuild Container Without Cache_.
+- **Blocked host:** add it to `.devcontainer/container-init.sh` and rebuild.
 
 ### Running Locally (without DevContainer)
 

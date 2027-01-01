@@ -19,7 +19,9 @@
         "validate": "npm run lint && npm run format:check && npm run type-check",
         "prepare": "husky",
         "debug": "astro dev --host 0.0.0.0 --env-mode debug",
-        "test": "playwright test --headed"
+        "test": "playwright test --headed",
+        "test:headless": "playwright test --reporter=line",
+        "check": "pnpm run validate && pnpm run test:headless"
     },
     "dependencies": {
         "@astrojs/mdx": "^8.2.1",
