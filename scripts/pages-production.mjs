@@ -7,6 +7,9 @@
 //   node scripts/pages-production.mjs rollback [deployment-id]
 //       Makes that deployment live again. Without an ID, the newest successful
 //       production deployment that is older than the live one.
+//   node scripts/pages-production.mjs check-not-rolled-back
+//       Fails when a newer successful production deployment exists than the live
+//       one, which means production was rolled back (ADR 0012).
 //
 // Needs CLOUDFLARE_API_TOKEN (Account > Cloudflare Pages > Edit) and
 // CLOUDFLARE_ACCOUNT_ID. PAGES_PROJECT defaults to kelderro-nl. In GitHub
@@ -56,17 +59,34 @@ async function live() {
     return deployment;
 }
 
+/** Successful production deployments, newest first. */
+async function productionDeployments() {
+    const deployments = await api('/deployments?env=production&per_page=25');
+    return deployments
+        .filter(isRollbackTarget)
+        .sort((a, b) => new Date(b.created_on) - new Date(a.created_on));
+}
+
+async function checkNotRolledBack() {
+    const current = await live();
+    const [newest] = await productionDeployments();
+    if (newest && new Date(newest.created_on) > new Date(current.created_on)) {
+        throw new Error(
+            `Production was rolled back: ${describe(current)} is live, but ${describe(newest)} is newer. ` +
+                'Not deploying automatically. Merge a fix, or run the CI workflow on main by hand.'
+        );
+    }
+    console.log(`${describe(current)} is live and is the newest production deployment.`);
+}
+
 async function rollback(targetId) {
     const current = await live();
     let target;
     if (targetId) {
         target = await api(`/deployments/${targetId}`);
     } else {
-        const deployments = await api('/deployments?env=production&per_page=25');
-        deployments.sort((a, b) => new Date(b.created_on) - new Date(a.created_on));
-        target = deployments.find(
-            d => isRollbackTarget(d) && new Date(d.created_on) < new Date(current.created_on)
-        );
+        const deployments = await productionDeployments();
+        target = deployments.find(d => new Date(d.created_on) < new Date(current.created_on));
         if (!target) throw new Error(`No successful production deployment before ${current.id}.`);
     }
     if (!isRollbackTarget(target)) {
@@ -97,8 +117,12 @@ try {
         output({ deployment_id: deployment.id });
     } else if (command === 'rollback') {
         await rollback(argument);
+    } else if (command === 'check-not-rolled-back') {
+        await checkNotRolledBack();
     } else {
-        console.error('Usage: pages-production.mjs live | rollback [deployment-id]');
+        console.error(
+            'Usage: pages-production.mjs live | rollback [deployment-id] | check-not-rolled-back'
+        );
         process.exit(2);
     }
 } catch (error) {

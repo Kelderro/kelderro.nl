@@ -1,0 +1,73 @@
+# Deploys Dependabot updates that were merged automatically (ADR 0012).
+#
+# dependabot-auto-merge.yml merges with GITHUB_TOKEN, and GitHub starts no push
+# workflows for that, so ci.yml would never deploy the merge. GITHUB_TOKEN may
+# start a workflow_dispatch run, so this does that once the merge is done. It
+# needs no extra token or secret.
+#
+# It runs on main's version of this file, checks out no code, and only reads the
+# pull request.
+name: Deploy Dependabot merges
+
+on:
+    workflow_run:
+        workflows: [CI]
+        types: [completed]
+
+permissions: {}
+
+jobs:
+    deploy:
+        name: Deploy the merge
+        if: >-
+            github.repository == 'Kelderro/kelderro.nl' &&
+            github.event.workflow_run.event == 'pull_request' &&
+            github.event.workflow_run.conclusion == 'success' &&
+            github.event.workflow_run.actor.login == 'dependabot[bot]' &&
+            github.event.workflow_run.head_repository.full_name == github.repository
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        permissions:
+            # Starts the CI workflow on main.
+            actions: write
+            # Reads the state of the pull request.
+            contents: read
+            pull-requests: read
+        steps:
+            - name: Wait for the merge and deploy it
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  GH_REPO: ${{ github.repository }}
+                  HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+                  HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+              run: |
+                  # CI is usually the last required check, so the merge follows
+                  # within seconds. Code scanning can take a little longer.
+                  for _ in $(seq 30); do
+                    pr=$(gh pr list --state all --head "$HEAD_BRANCH" \
+                      --json number,state,headRefOid,mergedBy,autoMergeRequest \
+                      --jq 'map(select(.headRefOid == env.HEAD_SHA)) | first // empty
+                        | [.number, .state, .autoMergeRequest != null, .mergedBy.login // ""] | @tsv')
+                    if [ -z "$pr" ]; then
+                      echo "No pull request has $HEAD_SHA as its latest commit. Nothing to deploy."
+                      exit 0
+                    fi
+                    read -r number state auto_merge merged_by <<< "$pr"
+
+                    if [ "$state" = MERGED ]; then
+                      if [ "$merged_by" != app/github-actions ]; then
+                        echo "$merged_by merged pull request $number, so the push to main deploys it."
+                        exit 0
+                      fi
+                      echo "Pull request $number was merged automatically. Deploying main."
+                      gh workflow run ci.yml --ref main
+                      exit 0
+                    fi
+                    if [ "$state" = CLOSED ] || [ "$auto_merge" = false ]; then
+                      echo "Pull request $number is not going to be merged automatically."
+                      exit 0
+                    fi
+                    echo "Pull request $number is not merged yet. Waiting..."
+                    sleep 20
+                  done
+                  echo "::warning::Pull request $number was not merged within 10 minutes. If it is merged without another CI run, the weekly deploy picks it up."

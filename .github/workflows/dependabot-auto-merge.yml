@@ -9,6 +9,9 @@
 # OpenTofu updates are left for a manual merge: Dependabot pull requests get no
 # plan (infrastructure.yml needs secrets for it), and merging changes to infra/
 # applies them to Cloudflare.
+#
+# GitHub starts no push workflows for a merge made with GITHUB_TOKEN, so ci.yml
+# does not deploy these merges by itself. deploy-dependabot-merges.yml starts it.
 name: Dependabot auto-merge
 on: pull_request
 
