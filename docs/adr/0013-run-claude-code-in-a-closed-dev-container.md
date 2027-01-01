@@ -2,6 +2,7 @@
 
 - Status: Accepted
 - Date: 2027-01-01
+- Issue: [#243](https://github.com/Kelderro/kelderro.nl/issues/243)
 
 ## Context
 
