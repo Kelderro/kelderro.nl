@@ -17,3 +17,4 @@ The records follow a lightweight version of the [MADR](https://adr.github.io/mad
 | [0009](0009-lighthouse-on-previews-and-production.md)           | Lighthouse on preview deployments and production              | Accepted                                    |
 | [0010](0010-remove-sentry.md)                                   | Remove Sentry                                                 | Accepted                                    |
 | [0011](0011-smoke-test-deployments-and-roll-back-production.md) | Smoke-test deployments and roll back production automatically | Accepted                                    |
+| [0012](0012-deploy-production-without-a-push.md)                | Deploy production without a push to main                      | Accepted                                    |

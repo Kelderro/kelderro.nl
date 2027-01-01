@@ -79,12 +79,12 @@ pnpm run preview
 
 ## 🏗️ Architecture
 
-The site is a static Astro build, deployed to Cloudflare Pages by GitHub Actions. Every pull request from this repository gets a preview deployment, which Lighthouse and the smoke tests check before merge. Every push to `main` deploys production, which they check again. When the smoke tests keep failing in production, CI rolls production back to the deployment that was live before.
+The site is a static Astro build, deployed to Cloudflare Pages by GitHub Actions. Every pull request from this repository gets a preview deployment, which Lighthouse and the smoke tests check before merge. Every push to `main` deploys production, which they check again. So do the scheduled and manual runs. When the smoke tests keep failing in production, CI rolls production back to the deployment that was live before.
 
 ```mermaid
 flowchart LR
     pr[Pull request] --> build
-    main[Push to main] --> build
+    main["Push to main,<br/>schedule or manual run"] --> build
     build["Build and Deploy<br/>lint, format check,<br/>type check, astro build"]
     e2e["E2E tests<br/>Playwright against<br/>local servers"]
     pr --> e2e
@@ -101,6 +101,7 @@ flowchart LR
 - **CI verifies, never rewrites.** Lint and formatting are fixed locally by the pre-commit hook. CI only checks, so required checks always report on the PR's HEAD. See [ADR 0008](docs/adr/0008-ci-verifies-never-rewrites-pr-head.md).
 - **Lighthouse on previews and production.** Core Web Vitals, page weight and third-party budgets, plus a check of the security headers in `public/_headers`. See [ADR 0009](docs/adr/0009-lighthouse-on-previews-and-production.md).
 - **Smoke tests and automatic rollback.** The `@smoke` Playwright tests check every page, the redirects, the service worker and the privacy promise on the real deployment. Dependabot pull requests are checked on the preview that Pages' Git integration builds. A consistent failure in production rolls back. See [ADR 0011](docs/adr/0011-smoke-test-deployments-and-roll-back-production.md).
+- **Deploys without a push.** Production is also rebuilt on a schedule and after automatic Dependabot merges, unless it was rolled back. See [ADR 0012](docs/adr/0012-deploy-production-without-a-push.md).
 - **No error-monitoring SDK.** Sentry was removed, because it added maintenance and, once enabled, page weight and a new third party, for little benefit on a static site. See [ADR 0010](docs/adr/0010-remove-sentry.md), which supersedes [ADR 0007](docs/adr/0007-sentry-is-opt-in.md).
 - **Cookieless analytics.** Cloudflare Web Analytics in production builds only, with no consent banner needed. See [ADR 0002](docs/adr/0002-cookieless-analytics-without-consent-banner.md).
 - **Infrastructure as code.** The Pages project, DNS and zone settings are managed with OpenTofu in [`infra/`](infra/README.md). See [ADR 0003](docs/adr/0003-manage-cloudflare-with-opentofu.md).
@@ -111,6 +112,14 @@ All decisions are listed in [`docs/adr/`](docs/adr/README.md).
 ## 🌐 Deployment
 
 GitHub Actions deploys the site to Cloudflare Pages on every push to `main`, after the build has been linted, type-checked and built. Pull requests from this repository get a preview deployment.
+
+Production is also deployed:
+
+- on the first of every month and every Monday, because some dates on the site are calculated when it is built,
+- after a Dependabot pull request was merged automatically,
+- by hand: Actions → CI → Run workflow, on `main`.
+
+The scheduled and Dependabot deploys stop with an error while production is rolled back. A push to `main` or a manual run deploys anyway.
 
 ### Rolling back production
 
