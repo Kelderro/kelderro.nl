@@ -152,6 +152,8 @@ export default defineConfig({
         server: {
             watch: {
                 usePolling: true,
+                // The 100 ms default keeps about a full CPU core busy while idle
+                interval: 1000,
             },
         },
     },
