@@ -185,6 +185,12 @@ jobs:
         # playwright.config.ts), so these tests need neither the deployment nor
         # any secrets. Keeping this job independent lets it pass for Dependabot
         # and run in parallel with the build.
+        #
+        # Skipped on main (#238): a pull request must be up to date with main and
+        # pass these tests before it is merged, so they would test the same code
+        # again. They don't test production and can't stop the deploy. The smoke
+        # tests check the live site.
+        if: github.ref != 'refs/heads/main'
         runs-on: ubuntu-latest
 
         steps:

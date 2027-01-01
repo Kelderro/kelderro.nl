@@ -88,7 +88,6 @@ flowchart LR
     build["Build and Deploy<br/>lint, format check,<br/>type check, astro build"]
     e2e["E2E tests<br/>Playwright against<br/>local servers"]
     pr --> e2e
-    main --> e2e
     build -->|"wrangler pages deploy<br/>(pull request)"| preview[Preview deployment]
     build -->|"wrangler pages deploy<br/>(main)"| prod["Production<br/>kelderro.nl"]
     preview --> lhPreview["Lighthouse CI<br/>+ smoke tests"]
