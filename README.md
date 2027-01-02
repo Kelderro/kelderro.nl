@@ -138,7 +138,7 @@ The scheduled and Dependabot deploys stop with an error while production is roll
 
 CI rolls back by itself when the smoke tests keep failing after a deploy to `main`, and opens or updates the issue "Production was rolled back automatically". For anything the smoke tests don't catch, such as wrong content:
 
-1. Run the **Rollback production** workflow (Actions → Rollback production → Run workflow). Leave the deployment ID empty to make the production deployment before the live one live again, or enter the ID of a deployment from the Pages dashboard. The run summary says which deployment is live now.
+1. Run the **Rollback production** workflow (Actions → Rollback production → Run workflow). Leave the deployment ID empty to make the production deployment before the live one live again, or enter the ID of a deployment from the Pages dashboard. The run summary says which deployment is live now. Check that the run finished: GitHub cancels a waiting rollback when another deploy joins the queue. If that happened, start it again.
 2. Fix or revert the change on `main` in a normal pull request, so it gets a preview and its checks. Until it is merged and deployed, `main` is ahead of production on purpose.
 
 The script behind both, [`scripts/pages-production.mjs`](scripts/pages-production.mjs), also runs locally with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` set.
