@@ -29,3 +29,22 @@ test('pages and assets still load when the service worker cannot save them', asy
     await expect(page.getByRole('heading', { level: 1, name: 'Privacy Statement' })).toBeVisible();
     expect(failed).toEqual([]);
 });
+
+test('the offline page keeps its styling after a single visit', async ({
+    page,
+    context,
+    browserName,
+}) => {
+    test.skip(browserName !== 'chromium', 'Offline emulation is only reliable in Chromium.');
+    await page.goto('/');
+    await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
+
+    const failed: string[] = [];
+    page.on('requestfailed', request => failed.push(new URL(request.url()).pathname));
+    await context.setOffline(true);
+    await page.goto('/privacy/');
+
+    await expect(page.getByRole('heading', { name: "You're Offline" })).toBeVisible();
+    await expect(page.locator('main')).toHaveCSS('padding-left', '24px');
+    expect(failed.filter(path => path.startsWith('/_assets/'))).toEqual([]);
+});
