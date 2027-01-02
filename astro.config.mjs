@@ -35,12 +35,6 @@ export default defineConfig({
     // Environment Variable Schema (Astro 5.0+)
     env: {
         schema: {
-            // Available only during the build process (server-side context)
-            VITE_DEBUG: envField.boolean({
-                context: 'server',
-                access: 'public',
-                default: false,
-            }),
             // Cookieless Cloudflare Web Analytics site token (ADR 0002). Rendered
             // into the page at build time; without it the beacon is left out.
             PUBLIC_CF_WEB_ANALYTICS_TOKEN: envField.string({
@@ -109,24 +103,6 @@ export default defineConfig({
         sitemap({ filter: page => !page.endsWith('/offline/') }),
         serviceWorkerVersion(),
     ],
-
-    // Image Optimization
-    image: {
-        // Astro uses Sharp by default
-        service: {
-            entrypoint: 'astro/assets/services/sharp',
-        },
-        // Define image quality
-        quality: 80,
-        // Enable WebP and AVIF formats
-        formats: ['webp', 'avif'],
-        // Enable responsive images
-        remotePatterns: [
-            {
-                protocol: 'https',
-            },
-        ],
-    },
 
     // Build & HTML Optimization
     build: {
