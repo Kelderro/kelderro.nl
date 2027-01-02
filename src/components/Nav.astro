@@ -188,26 +188,10 @@ const iconLinks: {
         });
     }
 
+    // The browser does the jump itself: global.css makes it smooth, and scroll-padding-top (see
+    // styles) keeps the target clear of the sticky nav.
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (this: HTMLAnchorElement, e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href');
-            if (!targetId || targetId === '#top') {
-                if (targetId === '#top') {
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                }
-                return;
-            }
-
-            const targetElement = document.querySelector(targetId);
-            if (targetElement) {
-                // scroll-padding-top (see styles) keeps the target clear of the sticky nav
-                targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                history.pushState(null, '', targetId);
-            }
-
-            closeMobileMenu();
-        });
+        anchor.addEventListener('click', closeMobileMenu);
     });
 
     // On the homepage the logo scrolls back to the top like the section links, instead of
