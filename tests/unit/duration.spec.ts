@@ -4,7 +4,7 @@
 import { expect, test } from '@playwright/test';
 import * as fc from 'fast-check';
 
-import { formatDuration, monthsBetween } from '../../src/lib/duration';
+import { formatDuration, isCurrent, monthsBetween } from '../../src/lib/duration';
 
 const date = fc.date({
     min: new Date('1970-01-01T00:00:00Z'),
@@ -50,4 +50,10 @@ test.describe('formatDuration', () => {
             })
         );
     });
+});
+
+test('isCurrent is true up to and including the end date', () => {
+    const endDate = new Date('2026-12-31');
+    expect(isCurrent(endDate, new Date('2026-12-31T23:59:59Z'))).toBe(true);
+    expect(isCurrent(endDate, new Date('2027-01-01T00:00:00Z'))).toBe(false);
 });

@@ -20,3 +20,8 @@ export function formatDuration(startDate: Date, endDate: Date): string {
     if (months > 0) parts.push(`${months} mo`);
     return parts.join(' ');
 }
+
+/** Whether a role that ends on `endDate` (midnight UTC) still runs at `now`. The end date counts. */
+export function isCurrent(endDate: Date, now: Date): boolean {
+    return now.valueOf() < endDate.valueOf() + 86_400_000;
+}
