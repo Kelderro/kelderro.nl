@@ -10,7 +10,7 @@ The Cloudflare configuration for kelderro.nl, managed with [OpenTofu](https://op
 | `managed_transforms.tf` | Managed Transforms for request and response headers                                                  |
 | `response_headers.tf`   | Response header Transform Rule for every hostname except the apex                                    |
 | `pages.tf`              | The Pages project: build settings and Git integration (CI deploys production, Pages builds previews) |
-| `dns.tf`                | Website DNS (apex, wildcard, CAA) and email DNS (MX, SPF, DKIM, DMARC)                               |
+| `dns.tf`                | Website DNS (apex, wildcard, CAA) and email DNS (MX, SPF, DKIM, DMARC, BIMI)                         |
 | `redirects.tf`          | Single Redirect rule: every hostname except the apex redirects to it (`www` included)                |
 | `imports.tf`            | One-off `import` blocks that adopt existing dashboard configuration                                  |
 
