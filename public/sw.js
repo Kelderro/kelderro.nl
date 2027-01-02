@@ -39,22 +39,20 @@ self.addEventListener('fetch', event => {
     if (url.origin !== self.location.origin) return;
 
     if (request.mode === 'navigate') {
-        event.respondWith(networkFirst(request));
+        event.respondWith(networkFirst(event));
     } else if (url.pathname.startsWith('/_assets/')) {
         // Build assets have content-hashed file names, so they never go stale.
-        event.respondWith(cacheFirst(request));
+        event.respondWith(cacheFirst(event));
     }
     // Everything else falls through to the network and the browser's HTTP cache.
 });
 
 /** Pages: always try the network so visitors see the latest deploy. */
-async function networkFirst(request) {
+async function networkFirst(event) {
+    const { request } = event;
     try {
         const response = await fetch(request);
-        if (response.ok && !response.redirected) {
-            const cache = await caches.open(PAGE_CACHE);
-            await cache.put(request, response.clone());
-        }
+        if (response.ok && !response.redirected) saveCopy(event, PAGE_CACHE, response);
         return response;
     } catch {
         const cached = await caches.match(request, { ignoreSearch: true });
@@ -62,14 +60,23 @@ async function networkFirst(request) {
     }
 }
 
-async function cacheFirst(request) {
+async function cacheFirst(event) {
+    const { request } = event;
     const cached = await caches.match(request);
     if (cached) return cached;
 
     const response = await fetch(request);
-    if (response.ok) {
-        const cache = await caches.open(ASSET_CACHE);
-        await cache.put(request, response.clone());
-    }
+    if (response.ok) saveCopy(event, ASSET_CACHE, response);
     return response;
+}
+
+/** Saves in the background: a failed save, such as on a full disk, must not fail the response. */
+function saveCopy(event, cacheName, response) {
+    const copy = response.clone();
+    event.waitUntil(
+        caches
+            .open(cacheName)
+            .then(cache => cache.put(event.request, copy))
+            .catch(() => {})
+    );
 }
