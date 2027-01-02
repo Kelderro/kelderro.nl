@@ -7,13 +7,20 @@ const OFFLINE_URL = '/offline/';
 const PRECACHE_URLS = ['/', OFFLINE_URL, '/favicon.svg', '/favicon.ico'];
 
 self.addEventListener('install', event => {
-    event.waitUntil(
-        caches
-            .open(PAGE_CACHE)
-            .then(cache => cache.addAll(PRECACHE_URLS))
-            .then(() => self.skipWaiting())
-    );
+    event.waitUntil(precache().then(() => self.skipWaiting()));
 });
+
+/** Saves the homepage and the offline page, with the styles and scripts they link to. */
+async function precache() {
+    const pages = await caches.open(PAGE_CACHE);
+    await pages.addAll(PRECACHE_URLS);
+    const html = await Promise.all(
+        ['/', OFFLINE_URL].map(async url => (await pages.match(url)).text())
+    );
+    const assets = await caches.open(ASSET_CACHE);
+    // A Set, because addAll rejects duplicates.
+    await assets.addAll([...new Set(html.join('').match(/\/_assets\/[^"')\s]+/g))]);
+}
 
 // Remove caches from previous builds (including the legacy v1 cache).
 self.addEventListener('activate', event => {
@@ -62,7 +69,8 @@ async function networkFirst(event) {
 
 async function cacheFirst(event) {
     const { request } = event;
-    const cached = await caches.match(request);
+    // Module scripts send an Origin header, which would miss the precached copy on Vary: Origin.
+    const cached = await caches.match(request, { ignoreVary: true });
     if (cached) return cached;
 
     const response = await fetch(request);
