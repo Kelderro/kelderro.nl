@@ -16,7 +16,6 @@ export const collections = {
                 mission: z.string(),
                 position: z.string(),
                 employer: z.string().optional(),
-                employerSite: z.string().optional(),
                 department: z.string().optional(),
                 description: z.string(),
                 impact: z.string().optional(),
