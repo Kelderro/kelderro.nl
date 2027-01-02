@@ -29,7 +29,9 @@ test('security.txt is served and follows RFC 9116', { tag: '@smoke' }, async ({ 
     expect(parsed.get('preferred-languages')).toEqual(['en, nl']);
 });
 
-test('security.txt does not expire soon', { tag: '@smoke' }, async ({ request }) => {
+// Not a smoke test: an expiry date that comes closer says nothing about the deployment, and
+// a failing smoke test rolls production back (ADR 0011).
+test('security.txt does not expire soon', async ({ request }) => {
     const body = await (await request.get('/.well-known/security.txt')).text();
     const expires = new Date(fields(body).get('expires')![0]);
     const daysLeft = (expires.getTime() - Date.now()) / 86_400_000;
