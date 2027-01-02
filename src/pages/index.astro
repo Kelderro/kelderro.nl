@@ -192,34 +192,6 @@ const professionalTitle = 'Principal Consultant & Architect';
 </BaseLayout>
 
 <style>
-    .hero-ctas {
-        display: flex;
-        gap: 1rem;
-        margin-top: 1.5rem;
-        flex-wrap: wrap;
-    }
-
-    .btn-download {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5em;
-        background: transparent;
-        color: var(--gray-200);
-        padding: 0.6em 1.4em;
-        border-radius: 8px;
-        border: 1px solid var(--gray-700);
-        text-decoration: none;
-        font-weight: 600;
-        font-size: var(--text-base);
-        transition: all 0.3s ease;
-    }
-
-    .btn-download:hover {
-        border-color: var(--accent-regular);
-        color: var(--gray-0);
-        transform: translateY(-2px);
-    }
-
     .cert-card-wrapper {
         margin-top: 3rem;
         display: flex;
@@ -303,12 +275,6 @@ const professionalTitle = 'Principal Consultant & Architect';
         /* Optional: A very thin left border or accent to make it pop */
         border-left: 2px solid var(--accent-regular);
         padding-left: 1rem;
-    }
-
-    .badge-icon {
-        width: 60px; /* Keep it small and elegant */
-        height: auto;
-        filter: drop-shadow(0 0 10px rgba(0, 120, 212, 0.2)); /* Subtle Azure blue glow */
     }
 
     #about {
@@ -403,17 +369,6 @@ const professionalTitle = 'Principal Consultant & Architect';
         text-align: center;
     }
 
-    #trustBar a {
-        text-decoration: none;
-        color: var(--gray-0);
-        transition: color 0.3s ease;
-    }
-
-    #trustBar a:hover {
-        color: var(--accent-regular);
-        cursor: pointer;
-    }
-
     #trustBar .label {
         display: block;
         font-size: 0.75rem;
@@ -449,21 +404,6 @@ const professionalTitle = 'Principal Consultant & Architect';
         display: none;
     }
 
-    .hero-ctas {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 0.75rem;
-        margin-top: 1rem;
-    }
-
-    .hero img {
-        object-fit: cover;
-        object-position: top;
-        border-radius: 1.5rem;
-        box-shadow: var(--shadow-md);
-    }
-
     @media (min-width: 50em) {
         .hero {
             display: block;
@@ -478,16 +418,6 @@ const professionalTitle = 'Principal Consultant & Architect';
             justify-content: center;
             flex-wrap: wrap;
             gap: 0.5rem;
-        }
-
-        .hero-ctas {
-            justify-content: flex-start;
-        }
-
-        .hero img {
-            aspect-ratio: 3 / 4;
-            border-radius: 4.5rem;
-            object-fit: cover;
         }
     }
 
@@ -523,10 +453,6 @@ const professionalTitle = 'Principal Consultant & Architect';
         z-index: -1;
     }
 
-    .with-background.bg-variant::before {
-        --hero-bg: var(--bg-image-subtle-1);
-    }
-
     /* Section headings share the page's left edge, in line with the content below them */
     .section-header {
         max-width: 50ch;
@@ -552,24 +478,4 @@ const professionalTitle = 'Principal Consultant & Architect';
     }
 
     /* ====================================================== */
-
-    .mention-card {
-        display: flex;
-        height: 7rem;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        border: 1px solid var(--gray-800);
-        border-radius: 1.5rem;
-        color: var(--gray-300);
-        background: var(--gradient-subtle);
-        box-shadow: var(--shadow-sm);
-    }
-
-    @media (min-width: 50em) {
-        .mention-card {
-            border-radius: 1.5rem;
-            height: 9.5rem;
-        }
-    }
 </style>
