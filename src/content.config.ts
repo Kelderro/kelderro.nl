@@ -3,8 +3,6 @@ import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 import { iconPaths } from './components/IconPaths';
 
-const DEFAULT_DATE = new Date(0);
-
 type IconName = keyof typeof iconPaths;
 const iconNames = Object.keys(iconPaths) as [IconName, ...IconName[]];
 
@@ -20,8 +18,8 @@ export const collections = {
                 impact: z.string().optional(),
                 assignments: z.array(z.object({ name: z.string(), period: z.string() })).optional(),
                 stats: z.array(z.object({ value: z.string(), label: z.string() })).optional(),
-                startDate: z.coerce.date().default(DEFAULT_DATE),
-                endDate: z.coerce.date().default(DEFAULT_DATE),
+                startDate: z.date(),
+                endDate: z.date(),
                 tags: z.array(z.string()),
                 location: z.string(),
                 employment: z.string(),
