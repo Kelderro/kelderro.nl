@@ -9,12 +9,11 @@ const iconNames = Object.keys(iconPaths) as [IconName, ...IconName[]];
 export const collections = {
     engagement: defineCollection({
         loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/engagement' }),
-        schema: ({ image }) =>
+        schema: () =>
             z.object({
                 mission: z.string(),
                 position: z.string(),
                 employer: z.string().optional(),
-                department: z.string().optional(),
                 description: z.string(),
                 impact: z.string().optional(),
                 assignments: z.array(z.object({ name: z.string(), period: z.string() })).optional(),
@@ -22,11 +21,8 @@ export const collections = {
                 startDate: z.date(),
                 endDate: z.date(),
                 tags: z.array(z.string()),
-                img: image().optional(),
-                imgAlt: z.string().optional(),
                 location: z.string(),
                 employment: z.string(),
-                selectedWork: z.boolean().optional().default(false),
                 caseStudy: z.boolean().optional().default(false),
                 sectorIcon: z.enum(iconNames),
                 sectorTitle: z.string(),
