@@ -248,8 +248,11 @@ jobs:
 
         steps:
             # Needed for the pnpm version (package.json) and Node version (.nvmrc).
+            # The token is not kept: this job runs packages that no lockfile pins.
             - name: Checkout repository
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
 
             - name: Setup pnpm
               uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -326,8 +329,10 @@ jobs:
                   fi
 
             - name: Run Lighthouse CI
+              # An exact version, so a new release doesn't run unreviewed. Dependabot
+              # doesn't update it.
               run: |
-                  pnpm dlx @lhci/cli autorun \
+                  pnpm dlx @lhci/cli@0.18.0 autorun \
                     --collect.url="$TARGET_URL" \
                     --upload.target=filesystem \
                     --upload.outputDir="./lhci-report"
