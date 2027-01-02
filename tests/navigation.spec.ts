@@ -65,3 +65,32 @@ test('the system theme is used when the browser blocks storage', async ({ page }
     await page.goto('/');
     await expect(page.locator('html')).toHaveClass(/theme-dark/);
 });
+
+test('section links jump to the section and close the mobile menu', async ({ page, isMobile }) => {
+    await page.goto('/');
+    await openMobileMenu(page, isMobile);
+
+    const link = page.getByRole('navigation').getByRole('link', { name: 'About', exact: true });
+    await link.click();
+
+    await expect(page).toHaveURL(/\/#about$/);
+    await expect(page.getByRole('heading', { name: 'About Rob op den Kelder' })).toBeInViewport();
+    if (isMobile) await expect(link).toBeHidden();
+});
+
+test('section links open in a new tab with Ctrl+click', async ({ page, context, browserName }) => {
+    test.skip(
+        browserName !== 'chromium',
+        'Opening a tab with a modifier key is tested in Chromium.'
+    );
+    await page.goto('/');
+    await openMobileMenu(page, test.info().project.name === 'mobile-chrome');
+
+    const newTab = context.waitForEvent('page', { timeout: 5000 });
+    await page
+        .getByRole('navigation')
+        .getByRole('link', { name: 'About', exact: true })
+        .click({ modifiers: ['ControlOrMeta'] });
+
+    await expect(await newTab).toHaveURL(/\/#about$/);
+});
