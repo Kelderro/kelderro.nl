@@ -1,9 +1,11 @@
-/** Whole calendar months from `startDate` to `endDate`, ignoring the day of the month. */
+/** Whole months from `startDate` up to and including `endDate`. Both are dates at midnight UTC. */
 export function monthsBetween(startDate: Date, endDate: Date): number {
-    return (
-        (endDate.getFullYear() - startDate.getFullYear()) * 12 +
-        (endDate.getMonth() - startDate.getMonth())
-    );
+    const dayAfter = new Date(endDate);
+    dayAfter.setUTCDate(dayAfter.getUTCDate() + 1);
+    const months =
+        (dayAfter.getUTCFullYear() - startDate.getUTCFullYear()) * 12 +
+        (dayAfter.getUTCMonth() - startDate.getUTCMonth());
+    return dayAfter.getUTCDate() < startDate.getUTCDate() ? months - 1 : months;
 }
 
 /**
