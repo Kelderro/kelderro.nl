@@ -86,6 +86,14 @@ locals {
       content = "\"v=DMARC1;  p=quarantine; rua=mailto:3cba655b8a5841809f58b4d5bc6c5381@dmarc-reports.cloudflare.net\""
       ttl     = 1
     }
+    # BIMI: mail apps that don't ask for a certificate can show this logo next to the mail. The
+    # file is brand/kelderro-avatar.svg with the SVG Tiny PS profile that BIMI requires.
+    bimi = {
+      type    = "TXT"
+      name    = "default._bimi.kelderro.nl"
+      content = "\"v=BIMI1; l=https://kelderro.nl/bimi-logo.svg\""
+      ttl     = 3600
+    }
   }
 
   dns_records = merge(local.website_dns_records, local.email_dns_records)
