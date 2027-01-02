@@ -4,6 +4,9 @@
 # This rule covers every other hostname in the zone, such as the www redirect
 # and the other proxied subdomains, which aren't served by Pages. The values
 # are the ones the dashboard rule had when it was imported.
+#
+# Deliberately not set, for the reasons in public/_headers: X-XSS-Protection, and
+# Access-Control-Allow-Origin, which would also override what an app sends itself.
 resource "cloudflare_ruleset" "response_headers" {
   zone_id = local.zone_id
   name    = "default"
@@ -18,10 +21,6 @@ resource "cloudflare_ruleset" "response_headers" {
       action      = "rewrite"
       action_parameters = {
         headers = {
-          "Access-Control-Allow-Origin" = {
-            operation = "set"
-            value     = "kelderro.nl"
-          }
           "Content-Security-Policy" = {
             operation = "set"
             value     = "default-src 'self'; style-src 'unsafe-inline' 'self'; script-src 'self' 'unsafe-inline';"
@@ -45,10 +44,6 @@ resource "cloudflare_ruleset" "response_headers" {
           "X-Frame-Options" = {
             operation = "set"
             value     = "DENY"
-          }
-          "X-XSS-Protection" = {
-            operation = "set"
-            value     = "1; mode=block"
           }
         }
       }
