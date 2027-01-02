@@ -1,8 +1,11 @@
 // Inlined in the head (MainHead.astro) so dark mode is instant and blocking.
 // astro.config.mjs hashes this file for the Content-Security-Policy.
 const getThemePreference = () => {
-    if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-        return localStorage.getItem('theme');
+    try {
+        const stored = localStorage.getItem('theme');
+        if (stored) return stored;
+    } catch {
+        // Storage can be unavailable (private mode, blocked site data).
     }
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 };

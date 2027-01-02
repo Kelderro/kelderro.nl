@@ -52,3 +52,16 @@ test('theme preference persists on navigation', { tag: '@smoke' }, async ({ page
     await page.goto('/engagements/transavia/freelance-ict-consultant');
     await expect(page.locator('html')).toHaveClass(/theme-dark/);
 });
+
+test('the system theme is used when the browser blocks storage', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.addInitScript(() => {
+        Object.defineProperty(window, 'localStorage', {
+            get() {
+                throw new DOMException('Blocked', 'SecurityError');
+            },
+        });
+    });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveClass(/theme-dark/);
+});
