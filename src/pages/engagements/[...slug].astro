@@ -8,7 +8,6 @@ import ContactCTA from '../../components/ContactCTA.astro';
 import Hero from '../../components/Hero.astro';
 import Icon from '../../components/Icon.astro';
 import Pill from '../../components/Pill.astro';
-import { marked } from 'marked';
 import { formatDuration } from '../../lib/duration';
 
 export async function getStaticPaths() {
@@ -116,7 +115,11 @@ function formatPeriod(startDate: Date, endDate: Date): string {
                     {entry.data.impact && (
                         <div class="impact-callout">
                             <h2 class="impact-title">Key Impact</h2>
-                            <div class="impact-body" set:html={marked.parse(entry.data.impact)} />
+                            <ul class="impact-body">
+                                {entry.data.impact.map(item => (
+                                    <li>{item}</li>
+                                ))}
+                            </ul>
                         </div>
                     )}
                     <div class="content">
