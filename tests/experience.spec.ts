@@ -25,5 +25,6 @@ test('career timeline links to case study pages', async ({ page }) => {
     const links = page.getByRole('link', { name: /read the case study/i });
     await expect(links).toHaveCount(caseStudyRoutes.length);
     await expect(links.first()).toBeVisible();
-    await expect(links.first()).toHaveAttribute('href', /^\/engagements\/.+/);
+    // Without the last slash Cloudflare redirects, and the saved page isn't found offline.
+    await expect(links.first()).toHaveAttribute('href', /^\/engagements\/.+\/$/);
 });
