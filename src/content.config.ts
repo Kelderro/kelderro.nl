@@ -15,7 +15,7 @@ export const collections = {
                 position: z.string(),
                 employer: z.string().optional(),
                 description: z.string(),
-                impact: z.string().optional(),
+                impact: z.array(z.string()).optional(),
                 assignments: z.array(z.object({ name: z.string(), period: z.string() })).optional(),
                 stats: z.array(z.object({ value: z.string(), label: z.string() })).optional(),
                 startDate: z.date(),
