@@ -3,7 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import { getCollection } from 'astro:content';
 import Icon from './Icon.astro';
 import type { Props as IconProps } from './Icon.astro';
-import { formatDuration } from '../lib/duration';
+import { formatDuration, isCurrent } from '../lib/duration';
 
 interface Props {
     yearsOfExperience: number;
@@ -26,14 +26,8 @@ function durationLabel(startDate: Date, endDate: Date): string {
     return formatDuration(startDate, endDate > now ? now : endDate) || '< 1 mo';
 }
 
-function isCurrent(endDate: Date): boolean {
-    const diff =
-        now.getFullYear() * 12 + now.getMonth() - endDate.getFullYear() * 12 - endDate.getMonth();
-    return diff <= 3;
-}
-
 function endLabel(endDate: Date): string {
-    return isCurrent(endDate) ? 'Present' : formatYear(endDate);
+    return isCurrent(endDate, now) ? 'Present' : formatYear(endDate);
 }
 
 function isFreelance(employment: string): boolean {
@@ -86,7 +80,10 @@ const industries: { icon: IconProps['icon']; label: string }[] = [
     <ul class="timeline-list">
         {engagements.map(engagement => (
             <li
-                class:list={['timeline-item', { 'is-current': isCurrent(engagement.data.endDate) }]}
+                class:list={[
+                    'timeline-item',
+                    { 'is-current': isCurrent(engagement.data.endDate, now) },
+                ]}
             >
                 <div class="timeline-link">
                     <span class="year-range">
