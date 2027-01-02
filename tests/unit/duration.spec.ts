@@ -20,6 +20,18 @@ function parseDuration(text: string): number | null {
 }
 
 test.describe('formatDuration', () => {
+    for (const [start, end, expected] of [
+        ['2023-02-01', '2023-03-31', '2 mo'],
+        ['2012-11-01', '2014-11-30', '2 yrs 1 mo'],
+        ['2016-11-15', '2018-11-14', '2 yrs'],
+        ['2018-11-15', '2022-08-31', '3 yrs 9 mo'],
+        ['2023-02-10', '2023-03-08', ''],
+    ] as const) {
+        test(`counts the end date: ${start} to ${end} is "${expected}"`, () => {
+            expect(formatDuration(new Date(start), new Date(end))).toBe(expected);
+        });
+    }
+
     test('round-trips to the number of months between the dates', async () => {
         await fc.assert(
             fc.property(date, date, (start, end) => {
