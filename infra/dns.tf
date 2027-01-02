@@ -83,7 +83,7 @@ locals {
     dmarc = {
       type    = "TXT"
       name    = "_dmarc.kelderro.nl"
-      content = "\"v=DMARC1;  p=none; rua=mailto:3cba655b8a5841809f58b4d5bc6c5381@dmarc-reports.cloudflare.net\""
+      content = "\"v=DMARC1;  p=quarantine; rua=mailto:3cba655b8a5841809f58b4d5bc6c5381@dmarc-reports.cloudflare.net\""
       ttl     = 1
     }
   }
