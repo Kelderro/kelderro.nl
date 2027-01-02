@@ -65,14 +65,7 @@ function formatPeriod(startDate: Date, endDate: Date): string {
                     <div class="meta-card">
                         <div class="meta-item">
                             <Icon icon="office-building" size="1em" />
-                            <a
-                                href={entry.data.employerSite}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                title={`Visit ${entry.data.employer} corporate website`}
-                            >
-                                {entry.data.employer}
-                            </a>
+                            <span>{entry.data.employer}</span>
                         </div>
                         {!entry.data.assignments && (
                             <div class="meta-item">
@@ -212,16 +205,6 @@ function formatPeriod(startDate: Date, endDate: Date): string {
         gap: 0.4rem;
         font-size: var(--text-sm);
         color: var(--gray-300);
-    }
-
-    .meta-item a {
-        color: var(--gray-200);
-        text-decoration: none;
-        transition: color var(--theme-transition);
-    }
-
-    .meta-item a:hover {
-        color: var(--accent-regular);
     }
 
     .employment-badge {
